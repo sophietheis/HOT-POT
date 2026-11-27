@@ -1,6 +1,6 @@
 from dash import html, dcc
 
-from kineticanalysis.utils.texts import t
+from hot_pot.utils.texts import t
 
 
 def layout():

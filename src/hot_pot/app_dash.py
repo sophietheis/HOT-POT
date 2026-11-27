@@ -1,43 +1,43 @@
 from dash import Dash, html, Input, Output, dcc, no_update
 import dash_bootstrap_components as dbc
 
-from kineticanalysis.tabs.tab_introduction import layout as tab0_layout
+from hot_pot.tabs.tab_introduction import layout as tab0_layout
 
-from kineticanalysis.tabs.tab_acquisition import layout as tab1_layout
-from kineticanalysis.callbacks.callback_acquisition import (
+from hot_pot.tabs.tab_acquisition import layout as tab1_layout
+from hot_pot.callbacks.callback_acquisition import (
     register_callbacks as tab1_callbacks)
 
-from kineticanalysis.tabs.tab_generate_track import layout as tab2_layout
-from kineticanalysis.callbacks.callback_generate_track import (
+from hot_pot.tabs.tab_generate_track import layout as tab2_layout
+from hot_pot.callbacks.callback_generate_track import (
     register_callbacks as tab2_callbacks)
 
-from kineticanalysis.tabs.tab_equation_choice import layout as tab3_layout
-from kineticanalysis.callbacks.callback_equation_choice import (
+from hot_pot.tabs.tab_equation_choice import layout as tab3_layout
+from hot_pot.callbacks.callback_equation_choice import (
     register_callbacks as tab3_callbacks)
 
-from kineticanalysis.tabs.tab_analyse_kinetic import layout as tab4_layout
-from kineticanalysis.callbacks.callback_analyse_kinetic import (
+from hot_pot.tabs.tab_analyse_kinetic import layout as tab4_layout
+from hot_pot.callbacks.callback_analyse_kinetic import (
     register_callbacks as tab4_callbacks)
 
-from kineticanalysis.tabs.tab_count_ribosome import layout as tab5_layout
-from kineticanalysis.callbacks.callback_count_ribosome import (
+from hot_pot.tabs.tab_count_ribosome import layout as tab5_layout
+from hot_pot.callbacks.callback_count_ribosome import (
     register_callbacks as tab5_callbacks)
 
-from kineticanalysis.tabs.tab_MSD import layout as tab6_layout
-from kineticanalysis.callbacks.callback_MSD import (
+from hot_pot.tabs.tab_MSD import layout as tab6_layout
+from hot_pot.callbacks.callback_MSD import (
     register_callbacks as tab6_callbacks)
 
-from kineticanalysis.tabs.tab_combine_track import layout as tab7_layout
-from kineticanalysis.callbacks.callback_combine_track import (
+from hot_pot.tabs.tab_combine_track import layout as tab7_layout
+from hot_pot.callbacks.callback_combine_track import (
     register_callbacks as tab7_callbacks)
 
-# from kineticanalysis.tabs.not_found_404 import layout as not_found_layout
+# from hot_pot.tabs.not_found_404 import layout as not_found_layout
 
-from kineticanalysis.session_store import init_cache, new_session_id
-from kineticanalysis.utils.logging_config import configure_logging
+from hot_pot.session_store import init_cache, new_session_id
+from hot_pot.utils.logging_config import configure_logging
 
-from kineticanalysis.tabs.tab_utils import color_line
-from kineticanalysis.tabs.footer import issue_footer
+from hot_pot.tabs.tab_utils import color_line
+from hot_pot.tabs.footer import issue_footer
 
 
 configure_logging()
@@ -73,7 +73,8 @@ app.layout = dbc.Container([
 
     # Header
     html.Header([
-        html.H1("Translation dynamic analysis app"),
+        html.H1("HOT-POT"),
+        html.H2("Highly resolved Observation and Tracking of PrOtein Translation"),
         # dcc.Markdown("*Tool to estimate the kinetic parameters"
         # " of translation.*"),
     ]),

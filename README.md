@@ -1,6 +1,6 @@
 [//]: # ([![DOI]&#40;https://zenodo.org/badge/DOI/10.5281/zenodo.17650102.svg&#41;]&#40;https://doi.org/10.5281/zenodo.17650102&#41;)
 
-![GitHub License](https://img.shields.io/github/license/sophietheis/KineticAnalysis)
+![GitHub License](https://img.shields.io/github/license/sophietheis/HOT-POT)
 
 [//]: # ([![PyPI]&#40;https://img.shields.io/pypi/v/epitools.svg?color=green&#41;]&#40;https://pypi.org/project/epitools&#41;)
 
@@ -18,9 +18,9 @@ _____
 
 # Overview
 
-`Kinetic analysis` is an interactive web application for analysing mRNA translation dynamics using the **Epitope fluorescence system**. Built with [Plotly Dash](https://dash.plotly.com/), it provides a complete, researcher-facing analysis pipeline — from experimental design and synthetic data generation, through kinetic parameter fitting, ribosome counting, and diffusion analysis, to population-level result aggregation.
+`HOT-POT` is an interactive web application for analysing mRNA translation dynamics using the **Epitope fluorescence system**. Built with [Plotly Dash](https://dash.plotly.com/), it provides a complete, researcher-facing analysis pipeline — from experimental design and synthetic data generation, through kinetic parameter fitting, ribosome counting, and diffusion analysis, to population-level result aggregation.
 
-`Kinetic analysis` is designed for research scientists studying translation kinetics via live-cell single-molecule fluorescence imaging. No programming experience is required — all analysis is performed through a tab-based graphical interface.
+`HOT-POT` is designed for research scientists studying translation kinetics via live-cell single-molecule fluorescence imaging. No programming experience is required — all analysis is performed through a tab-based graphical interface.
 
 
 This project is a collaboration between [Mounia Lagha's](http://www.laghalab.com/) and [Tim Saunders'](https://mechanochemistry.org/Saunders/MainSite/Saunders_lab_v4_3.htm) teams. 
@@ -43,7 +43,7 @@ This project is a collaboration between [Mounia Lagha's](http://www.laghalab.com
 
 ## 🐳 Docker
 
-The easiest way to run `kinetic analysis` is via the pre-built Docker image published on Docker Hub — no Python installation, no dependency management required.
+The easiest way to run `HOT-POT` is via the pre-built Docker image published on Docker Hub — no Python installation, no dependency management required.
 
 <details>
 <summary>Open to see how to install </summary>
@@ -93,7 +93,7 @@ Once the container is running, open your web browser and go to:
 http://localhost:5001
 ```
 
-`KineticApp` will load in your browser.
+`HOT-POT` will load in your browser.
 
 ### Step 4 — Stop the app
 
@@ -125,7 +125,7 @@ When a new version of PHOTON is released:
 <!-- Docker is the recommended way to run `kinetic analysis` in a reproducible, dependency-free environment — no Python installation required. -->
 
 
-<!-- See [docker install](https://github.com/sophietheis/KineticAnalysis/blob/main/doc/Install_docker_kineticapp.pdf) -->
+<!-- See [docker install](https://github.com/sophietheis/HOT-POT/blob/main/doc/Install_docker_kineticapp.pdf) -->
 
 ## Python method
 
@@ -133,17 +133,17 @@ When a new version of PHOTON is released:
 <summary>Open to see how to install </summary>
 Clone the repository.
 ```sh
-git clone https://github.com/sophietheis/KineticAnalysis
+git clone https://github.com/sophietheis/HOT-POT
 ```
 
-We recommend to create an environment to install `KineticAnalysis` package. 
+We recommend to create an environment to install `HOT-POT` package. 
 
 ```sh
-conda create --name kinetic-env python=3.11
-conda activate kinetic-env
+conda create --name hotpot-env python=3.11
+conda activate hotpot-env
 ```
 
-<!-- The recommended way to install `KineticAnalysis` is via [pip](https://pypi.org/project/pip/). -->
+<!-- The recommended way to install `HOT-POT` is via [pip](https://pypi.org/project/pip/). -->
 
 
 To install all dependencies:
@@ -158,7 +158,7 @@ pip install .
 
 Running the app
 ```sh
-python3 src/kinetic_analysis/app_dash.py 
+python3 src/hot_pot/app_dash.py 
 ```
 Open your favorite web browser and enter the address: http://127.0.0.1:5001/
 
@@ -166,7 +166,7 @@ Open your favorite web browser and enter the address: http://127.0.0.1:5001/
 
 ## Issues
 
-If you encounter any problems, please [open an issue](https://github.com/sophietheis/KineticAnalysis/issues) along with detailed descriptions.
+If you encounter any problems, please [open an issue](https://github.com/sophietheis/HOT-POT/issues) along with detailed descriptions.
 
 ## Contributing
 Contributions are very welcome.

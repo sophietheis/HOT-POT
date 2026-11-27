@@ -7,12 +7,12 @@ requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "KineticAnalysis"
+name = "HOT-POT"
 authors = [
   { name = "Sophie Theis", email = "sophiets13@gmail.com" },
-  { name = "all KineticAnalysis contributors"}
+  { name = "all HOT-POT contributors"}
 ]
-description = "Kinetic analysis is a dynamic protein kinetic analysis."
+description = "HOT-POT is a dynamic protein kinetic analysis."
 readme = "README.md"
 requires-python = ">=3.10"
 classifiers = [
@@ -54,10 +54,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sophietheis/KineticAnalysis"
-"Bug Tracker" = "https://github.com/sophietheis/KineticAnalysis/issues"
-Discussions = "https://github.com/sophietheis/KineticAnalysis/discussions"
-Changelog = "https://github.com/sophietheis/KineticAnalysis/releases"
+Homepage = "https://github.com/sophietheis/HOT-POT"
+"Bug Tracker" = "https://github.com/sophietheis/HOT-POT/issues"
+Discussions = "https://github.com/sophietheis/HOT-POT/discussions"
+Changelog = "https://github.com/sophietheis/HOT-POT/releases"
 
 [tool.scikit-build]
 minimum-version = "0.4"
@@ -65,11 +65,11 @@ metadata.version.provider = "scikit_build_core.metadata.setuptools_scm"
 
 sdist.exclude = [".github"]
 sdist.include = [
-  "src/kinetic_analysis/_version.py",
+  "src/hot_pot/_version.py",
 ]
 
 [tool.setuptools_scm]
-write_to = "src/kinetic_analysis/_version.py"
+write_to = "src/hot_pot/_version.py"
 
 
 [tool.cibuildwheel]
@@ -77,10 +77,10 @@ test-command = "make test"
 build-verbosity = 1
 
 [tool.setuptools.package-dir]
-kineticanalysis = "src/kinetic_analysis"
+hot_pot = "src/hot_pot"
 
 [tool.setuptools.package-data] 
-kineticanalysis = ["locales/*.json", "assets/**/*", "tabs/*.css"]
+hot_pot = ["locales/*.json", "assets/**/*", "tabs/*.css"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"

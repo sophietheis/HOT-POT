@@ -12,15 +12,15 @@ notebook/__pycache__/
 *.eps
 
 build/
-KineticAnalysis.egg-info
+HOT-POT.egg-info
 
 notebook/build/
 notebook/dist/
 
-kinetic_analysis_app/build/
-kinetic_analysis_app/dist/
+HOT-POT/build/
+HOT-POT/dist/
 
-kinetic_analysis_app/__pycache__/
+HOT-POT/__pycache__/
 
 *.pyc
 

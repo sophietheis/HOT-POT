@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from kineticanalysis.analysis.fit_functions import (
+from hot_pot.analysis.fit_functions import (
     correct_elongation_rate,
     correct_initiation_rate,
     fit_function_linear,

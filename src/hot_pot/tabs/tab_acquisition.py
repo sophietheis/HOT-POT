@@ -1,8 +1,8 @@
 from dash import html
 import dash_bootstrap_components as dbc
 
-from kineticanalysis.tabs.tab_utils import title_h4, input_case, button
-from kineticanalysis.utils.texts import t
+from hot_pot.tabs.tab_utils import title_h4, input_case, button
+from hot_pot.utils.texts import t
 
 
 def layout():
