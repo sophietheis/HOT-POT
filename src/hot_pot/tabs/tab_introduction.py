@@ -11,13 +11,13 @@ def layout():
         html.P(t("tab_intros.introduction_tabs")),
         html.P(""),
         dcc.Markdown(children="""
-        - Acquisition parameters
-        - Generate tracks
-        - Choose the equation
-        - Track analysis
-        - Count ribosomes
-        - MSD
-        - Combine
+        - **Acquisition parameters**: give ideal acquisition parameters for the experiment based on the constructs
+        - **Generate tracks**: generate synthetic tracks based on the construct, the estimates kinetic parameters of translation and the acquisition parameters
+        - **Choose the equation**: choose the equation to fit the data based on the construct
+        - **Track analysis**: analyse the tracks and extract the kinetic parameters of translation
+        - **Count ribosomes**:  count the number of ribosomes on the mRNA based on the fluorescence intensity
+        - **MSD**: analyse the tracks and extract the kinetic parameters of translation based on the mean square displacement
+        - **Stitching**: stitch the tracks together to get a longer track and extract the kinetic parameters of translation 
         """),
 
         html.Br(),
