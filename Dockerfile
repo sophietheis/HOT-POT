@@ -1,6 +1,8 @@
-FROM python:3.10
+FROM python:3.11.11
 
 WORKDIR /usr/src/app
+
+RUN pip install --upgrade pip
 
 COPY requirements.txt ./
 RUN apt-get update

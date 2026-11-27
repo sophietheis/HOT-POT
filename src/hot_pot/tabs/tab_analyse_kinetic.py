@@ -3,10 +3,10 @@ import dash_bootstrap_components as dbc
 
 from hot_pot.utils.texts import t
 from hot_pot.tabs.tab_utils import (button,
-                                            input_case_with_tooltip,
-                                            input_case,
-                                            title_h4,
-                                            color_line)
+                                    input_case_with_tooltip,
+                                    input_case,
+                                    title_h4,
+                                    color_line)
 
 
 def layout():
@@ -122,13 +122,13 @@ def layout():
             ], width=3),
 
             dbc.Col([
-                html.P(children="If you choose **exact equation**, the default the equation used is :"),
+                html.P(children=["If you choose ", html.B("exact equation"), " the default the equation used is :"]),
                 dcc.Markdown(children=t("equations.g_exact"), mathjax=True),
                 color_line(),
-                html.P(children="If you choose **approximate equation**, the default the equation used is :"),
+                html.P(children=["If you choose ", html.B("post-epitope equation"), " the default the equation used is :"]),
                 dcc.Markdown(children=t("equations.g_approx"), mathjax=True),
                 color_line(),
-                html.P(children="If you choose **approximate epitope**, the default the equation used is :"),
+                html.P(children=["If you choose ", html.B("epitope equation"), " the default the equation used is :"]),
                 dcc.Markdown(children=t("equations.g_epitope"), mathjax=True),
             ], width=9),
         ]),

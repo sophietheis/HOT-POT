@@ -12,12 +12,15 @@ def layout():
             html.P([
                 t("tab_msd.intro"),
                 html.Br(),
-                ]),
-            dcc.Markdown(t("tab_msd.math"),
-                         mathjax=True),
-            html.P([
-                t("tab_msd.msd_col_note"),
+                t("tab_msd.intro_equation"),
                 html.Br(),
+                dcc.Markdown(t("tab_msd.math"),
+                             mathjax=True),
+                dcc.Markdown(t("tab_msd.math_2"),
+                             mathjax=True),
+                # html.Br(),0
+                # t("tab_msd.msd_col_note"),
+                # html.Br(),
             ]),
         ]),
         html.Br(),
