@@ -8,7 +8,7 @@ The JSON files live in the locales/ folder, next to the utils/ folder.
 
 Usage
 -----
-    from kineticanalysis.utils.texts import t
+    from hot_pot.utils.texts import t
 
     dcc.Markdown(t("equations.msd"), mathjax=True)
     dbc.Tooltip(t("tooltips.prot_length"), target="faq_param_prot_length")

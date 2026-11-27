@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kineticanalysis.analysis import analysis_track
+from hot_pot.analysis import analysis_track
 
 
 # ---------------------------------------------------------------------------

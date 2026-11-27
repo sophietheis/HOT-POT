@@ -15,4 +15,4 @@ COPY . .
 RUN pip install .
 
 EXPOSE 5001
-CMD [ "python", "src/kinetic_analysis/app_dash.py"]
+CMD [ "python", "src/hot_pot/app_dash.py"]

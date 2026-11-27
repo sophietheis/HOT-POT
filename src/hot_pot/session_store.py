@@ -1,17 +1,6 @@
 """
 Per-browser-session storage.
 
-Previously the app kept all uploaded data, selected columns, and settings
-in a single `app.data` dict shared by every user/tab hitting the server
-(see the removed "Thread safety need to be changed" comment in
-app_dash.py). That meant one user's uploaded CSV could overwrite or leak
-into another user's session.
-
-This module replaces that with a filesystem-backed cache keyed by a
-per-session id. The id itself lives in the browser (a dcc.Store with
-storage_type='session', see app_dash.py), so each browser tab gets its
-own isolated slice of data, and that slice also survives a page refresh
-within the same tab.
 """
 import uuid
 

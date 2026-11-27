@@ -1,5 +1,5 @@
 run_app:
-	python3 kinetic_analysis/app_dash.py & sleep 30
+	python3 hot_pot/app_dash.py & sleep 30
 
 	wget -r http://127.0.0.1:8050/
 	wget -r http://127.0.0.1:8050/_dash-layout 
