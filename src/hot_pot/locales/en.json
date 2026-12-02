@@ -134,6 +134,13 @@
     "after_upload": "After uploading your data, select a column in each dataframe that corresponds to the intensity."
   },
 
+  "tab_combine": {
+    "intro": "In this tab, you will be able to combine several tracks together in order to create a new track. This is useful if you want to create a track with a longer duration.",
+    "intro2":"You can choose how many tracks you want to combine together.",
+    "question1":"How many tracks do we combine together?",
+    "queestion2":"How many new tracks do we create?"
+  },
+
   "misc": {
     "not_found_404": "This is our custom 404 content.",
     "github_issue_prefix": "If you encounter any problems, please ",
@@ -143,13 +150,14 @@
   },
 
   "equations": {
-    "intro_exact": "Each term came from this equation :",
+    "intro_exact": "The exact equation to estimate the elongation and initiation rates is :",
     "g_exact": "$$\nG(𝜏)_{exact} = \\frac{ke^{-k𝜏}}{c^2(\\frac{N(N+1)}{2}+NM)^2 }[ \\sum_{n=0}^{N}(N-n)(N-n+1)\\frac{(2N+n+1)}{6}\\frac{(k𝜏)^n}{n!}\n$$\n$$\n+ N\\sum_{n=0}^{N}n\\frac{(2N-n+1}{2}\\frac{(k𝜏)^n}{n!}+ N^2\\frac{N+1}{2}\\sum_{n=N}^{M}\\frac{(k𝜏)^n}{n!}\n$$\n$$+ N\\sum_{n=1}^{N}n\\frac{(1+n)}{2}\\frac{(k𝜏)^{M+N-n}}{(M+N-n)!}+ N^2\\sum_{n=0}^{M}(M-n)\\frac{(k𝜏)^n}{n!} ]\n$$\nwhere $$c$$ is the initiation rate, $$k$$ the elongation rate and $$𝜏$$ is the residence time.",
+    "conclusion_exact": "From this equation, we can define two approximate equations :",
 
-    "intro_epitope": "The tag approximate equations are :",
-    "g_epitope": "$$\nG(𝜏)_{sl} = \\frac{k}{c}\\left(\\frac{2}{3}\\right)\\frac{1}{(N(N+1))^2}e^{-k𝜏}\\sum_{n=0}^N\\Big[(N-n)(N-n+1)(2N+n+1)\\frac{(k𝜏)^n}{n!} \\Big]\n$$",
+    "intro_epitope": "If the tag array is longer than the protein, the tag approximate equation is :",
+    "g_epitope": "$$\nG(𝜏)_{sl} = \\frac{k}{c}\\left(\\frac{2}{3}\\right)\\frac{1}{(N(N+1))^2}e^{-k𝜏} $$\n$$\n \\times \\sum_{n=0}^N\\Big[(N-n)(N-n+1)(2N+n+1)\\frac{(k𝜏)^n}{n!} \\Big]\n$$",
     
-    "intro_approx": "The protein approximate equations are :",
+    "intro_approx": "If the tag array is shorter than the protein, the protein approximate equation is :",
     "g_approx": "$$\nG(𝜏)_{PoI} = \\frac{M/k - 𝜏}{c(M/k)^2} H((M/k)-𝜏)\n$$\nwhere $$c$$ is the initiation rate, and $$M/k$$ is the residence time with $$M$$ is the RNA size (aa) and $$k$$ is the elongation rate.",
 
     "ribosome_density": "The calculation is based on this equation :\n$$ d = \\frac{I_{poly}}{I_{single\\_prot}(L_{poi}+0.5L_{tag})}$$\nwhere $$I_{poi}$$ and $$I_{single\\_prot}$$ are the fluorescence of the polysome and single protein respectively; $$L_{poi}$$ and $$L_{tag}$$ are the length of the protein of interest and the tag respectively.",

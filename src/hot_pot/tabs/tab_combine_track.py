@@ -7,10 +7,17 @@ from hot_pot.tabs.tab_utils import button, input_case, title_h4
 
 def layout():
     return (
-        html.Br(),
+        # Explanation at the beginning of the page
+        dbc.Row([
+            html.P([t("tab_combine.intro"),
+                html.Br(),
+                t("tab_combine.intro2"),
+                html.Br(),
+                ]),
+        ]),
+
         # FILE IMPORT AND DISPLAY
         title_h4("Upload data"),
-
         html.Br(),
         dbc.Row([
             dbc.Col(children=[
@@ -61,13 +68,13 @@ def layout():
 
         dbc.Row([
             # nb track in the combined track
-            dbc.Col(input_case(child="How many tracks in the combined tracks?",
+            dbc.Col(input_case(child=t("tab_combine.question1"),
                                input_id='combine_nb_tracks',
                                input_type='number',
                                input_value="2")),
 
             # number of new tracks created
-            dbc.Col(input_case(child="How many new track created ?",
+            dbc.Col(input_case(child=t("tab_combine.queestion2"),
                                input_id='combine_nb_new_tracks',
                                input_type='number',
                                input_value="10")),
