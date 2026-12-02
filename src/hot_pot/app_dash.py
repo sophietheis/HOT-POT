@@ -102,7 +102,7 @@ app.layout = dbc.Container([
         dbc.Tab(label="MSD",
                 tab_id="tab-6",
                 activeTabClassName="fw-bold fst-italic"),
-        dbc.Tab(label="Combine",
+        dbc.Tab(label="Stitching",
                 tab_id="tab-7",
                 activeTabClassName="fw-bold fst-italic"),
         ],

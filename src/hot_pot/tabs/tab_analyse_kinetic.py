@@ -6,14 +6,14 @@ from hot_pot.tabs.tab_utils import (button,
                                     input_case_with_tooltip,
                                     input_case,
                                     title_h4,
-                                    color_line)
+                                    )
 
 
 def layout():
     items_solver = ["",
-                    "Epitope equation",
+                    "Tag approximate equation",
                     "Exact equation",
-                    "Post-epitope equation",
+                    "Protein approximate equation",
                     # "linear fit",
                     ]
 
@@ -111,26 +111,34 @@ def layout():
                 html.P(children="The chosen solver is: ",
                        className="mb-0"),
                 html.Div(id="analysisk_choosen_solver"),
-
-                html.Br(),
+            ], width=3),
+            dbc.Col([
                 html.P(children=t("tab_analysis.constraint"),),
+            ]),
+            dbc.Col([
                 dbc.Select(options=["Unconstrained", "Constrained",],
                            id="analysisk_choose_constraint",
                            className="mr-2",
                            style={"width": 250},),
-
-            ], width=3),
-
+            ])
+        ]),
+        html.Br(),
+        dbc.Row([
+            html.P(children=["If you choose ", html.B("exact equation"), " the equation used is :"]),
+            dcc.Markdown(children=t("equations.g_exact"), mathjax=True),
+        ], style={'border': 'ridge',
+                  'background-color': "#f3faf7"}),
+        dbc.Row([
             dbc.Col([
-                html.P(children=["If you choose ", html.B("exact equation"), " the default the equation used is :"]),
-                dcc.Markdown(children=t("equations.g_exact"), mathjax=True),
-                color_line(),
-                html.P(children=["If you choose ", html.B("post-epitope equation"), " the default the equation used is :"]),
+                html.P(children=["If you choose ", html.B("protein approximate equation"), " the equation used is :"]),
                 dcc.Markdown(children=t("equations.g_approx"), mathjax=True),
-                color_line(),
-                html.P(children=["If you choose ", html.B("epitope equation"), " the default the equation used is :"]),
+            ], width=6, style={'border': 'ridge',
+                               'background-color': "#f3faf7"}),
+            dbc.Col([
+                html.P(children=["If you choose ", html.B("tag approximate equation"), " the equation used is :"]),
                 dcc.Markdown(children=t("equations.g_epitope"), mathjax=True),
-            ], width=9),
+            ], width=6, style={'border': 'ridge',
+                               'background-color': "#f3faf7"}),
         ]),
 
         html.Br(),
