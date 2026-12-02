@@ -18,13 +18,25 @@ def layout():
         dbc.Row([
             html.P([t("equations.intro_exact")]),
             dcc.Markdown(children=t("equations.g_exact"), mathjax=True),
+            html.P([t("equations.conclusion_exact")]),
         ]),
         dbc.Row([
-            html.P([t("equations.intro_epitope")]),
-            dcc.Markdown(children=t("equations.g_epitope"), mathjax=True),
-            html.Br(),
-            html.P([t("equations.intro_approx")]),
-            dcc.Markdown(children=t("equations.g_approx"), mathjax=True),
+            dbc.Col(children=[
+                html.P([t("equations.intro_epitope")]),
+                dcc.Markdown(children=t("equations.g_epitope"), mathjax=True),
+                ],
+                width=6,
+                style={'border': 'ridge',
+                       'background-color': "#f3faf7"}
+                ),
+            dbc.Col(children=[
+                html.P([t("equations.intro_approx")]),
+                dcc.Markdown(children=t("equations.g_approx"), mathjax=True),
+                ],
+                width=6,
+                style={'border': 'ridge',
+                       'background-color': "#f3faf7"}
+                ),
         ]),
         html.Br(),
         html.Br(),

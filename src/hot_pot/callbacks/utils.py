@@ -48,9 +48,9 @@ def _empty_selectable_table(table_id):
 def resolve_solver_method(session_id):
     solver = get_session_data(session_id, "solver", default="Exact equation")
     return {
-        "Epitope equation": "epitope",
+        "Tag approximate equation": "epitope",
         "Exact equation": "exact",
-        "Post-epitope equation": "approx",
+        "Protein approximate equation": "approx",
     }.get(solver,  "exact")
 
 
