@@ -525,7 +525,7 @@ def recommend_acquisition(k_est, protein_length, suntag_length, nb_full_prot=7, 
     dict
         A dictionary containing recommended acquisition parameters:
         - 'tau_c': Total translation time (protein + epitope) / k_est
-        - 'tau_ramp': Translation time for the protein only / k_est
+        - 'tau_ramp': Translation time for the tag only / k_est
         - 'T_recommended': Total acquisition time to capture nb_full_prot times
         - 'dt_recommended': Recommended time interval between samples
         - 'dt_nyquist_limit': Nyquist limit for time interval
