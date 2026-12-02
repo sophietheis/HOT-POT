@@ -56,23 +56,25 @@ def register_callbacks(app):
                     x_profile, y_profile = None, None
 
                 # Generate one track
-                x, y, y_number = generate_one_track(prot_length=int(params[0]),
-                                                    suntag_length=int(params[1]),
-                                                    nb_suntag=int(params[2]),
-                                                    fluo_one_suntag=int(params[3]),
-                                                    translation_rate=int(params[4]),
-                                                    binding_rate=float(params[5]),
-                                                    footprint=int(params[11]),
-                                                    retention_time=float(params[6]),
-                                                    suntag_pos=params[7],
-                                                    noise=noise,
-                                                    noise_std=float(params[8]),
-                                                    step=float(params[9]),
-                                                    length=int(params[10])
-                                                    )
+                (x, y, y_number,
+                 x_ori, y_ori, n_ori) = generate_one_track(prot_length=int(params[0]),
+                                                           suntag_length=int(params[1]),
+                                                           nb_suntag=int(params[2]),
+                                                           fluo_one_suntag=int(params[3]),
+                                                           translation_rate=int(params[4]),
+                                                           binding_rate=float(params[5]),
+                                                           footprint=int(params[11]),
+                                                           retention_time=float(params[6]),
+                                                           suntag_pos=params[7],
+                                                           noise=noise,
+                                                           noise_std=float(params[8]),
+                                                           step=float(params[9]),
+                                                           length=int(params[10])
+                                                           )
 
                 figure = fig_generate_track(x_profile, y_profile, x, y,
-                                            y_number)
+                                            y_number, x_ori, y_ori,
+                                            n_ori)
 
                 return figure
 
