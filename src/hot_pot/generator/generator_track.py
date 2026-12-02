@@ -86,6 +86,7 @@ def generate_profile(prot_length,
 
     return x, y
 
+
 def generate_one_track(prot_length,
                        suntag_length,
                        nb_suntag,
@@ -146,6 +147,8 @@ def generate_one_track(prot_length,
     This function generate one track of a translation site to mimic in vivo
     translation profile.
     It is based on one protein translation profile.
+    By default, the initial track is generated with a time step of 0.1 sec.
+    Then the track is truncated to correspond to the input time step chosen.
 
     """
     if footprint == -1:
@@ -157,20 +160,20 @@ def generate_one_track(prot_length,
                                 translation_rate,
                                 retention_time,
                                 suntag_pos,
-                                step,
+                                0.1,
                                 noise,
                                 noise_std
                                 )
 
         # Generate the track based on the protein profile and the binding rate
-        x_global = np.arange(length, step=step)
+        x_global = np.arange(length, step=0.1)
         y_global = np.zeros(len(x_global))
         y_start_prot = np.zeros(len(x_global))
 
         n_rand = np.random.rand(len(x_global))
         for i in range(len(x_global)):
             # random number between 0 and 1
-            if n_rand[i] < (binding_rate * step):
+            if n_rand[i] < (binding_rate * 0.1):
                 if i > (len(x_global) - len(x)):
                     y_global[i:i + len(x)] += y[:len(y_global[i:i + len(x)])]
                     y_start_prot[i:i + len(x)] += 1
@@ -180,7 +183,7 @@ def generate_one_track(prot_length,
 
     else:
         prot_tot_length = prot_length + suntag_length
-        x_global = np.arange(length, step=step)
+        x_global = np.arange(length, step=0.1)
         y_global = np.zeros(len(x_global))
         y_start_prot = np.zeros(len(x_global))
 
@@ -196,7 +199,7 @@ def generate_one_track(prot_length,
                     continue
                 ahead = positions[idx - 1] if idx > 0 else np.inf
                 if ahead - positions[idx] > footprint:
-                    positions[idx] += translation_rate * step
+                    positions[idx] += translation_rate * 0.1
                     if positions[idx] >= prot_tot_length:
                         positions[idx] = prot_tot_length
                         retention_timers[idx] = retention_time if retention_time > 0 else 0.0
@@ -205,7 +208,7 @@ def generate_one_track(prot_length,
             keep = []
             for idx in range(len(positions)):
                 if retention_timers[idx] is not None:
-                    retention_timers[idx] -= step
+                    retention_timers[idx] -= 0.1
                     if retention_timers[idx] > 0:
                         keep.append(idx)
                 else:
@@ -215,7 +218,7 @@ def generate_one_track(prot_length,
 
             # Initiation, blocked if first `footprint` aa occupied
             can_initiate = (len(positions) == 0) or (positions[-1] > footprint)
-            if can_initiate and n_rand[i] < (binding_rate * step):
+            if can_initiate and n_rand[i] < (binding_rate * 0.1):
                 positions.append(0.0)
                 retention_timers.append(None)
 
@@ -229,15 +232,24 @@ def generate_one_track(prot_length,
             y_global[i] = total_fluo
             y_start_prot[i] = len(positions)
 
-
     # Remove the first time points
     x_global = (x_global[remove_point_beginning:] -
-                (remove_point_beginning * step)) 
+                (remove_point_beginning * 0.1))
     y_global = y_global[remove_point_beginning:]
     y_start_prot = y_start_prot[remove_point_beginning:]
 
+    # Truncate the track to correspond to the input time step
+    if step != 0.1:
+        step_ratio = int(step / 0.1)
+        x_global_trunc = x_global[::step_ratio]
+        y_global_trunc = y_global[::step_ratio]
+        y_start_prot_trunc = y_start_prot[::step_ratio]
+    else:
+        x_global_trunc = x_global
+        y_global_trunc = y_global
+        y_start_prot_trunc = y_start_prot
 
-    return x_global, y_global, y_start_prot
+    return x_global_trunc, y_global_trunc, y_start_prot_trunc, x_global, y_global, y_start_prot
 
 
 def generate_tracks(n,
@@ -301,30 +313,34 @@ def generate_tracks(n,
     It is based on one protein translation profile.
 
     """
-    first_time = True
+    datas = pd.DataFrame()
+    if n < 1:
+        raise ValueError("n must be greater than 0")
+        return None
 
+    first_time = True
     for i in range(n):
-        x_global, y_global, y_start_prot = generate_one_track(prot_length,
-                                                              suntag_length,
-                                                              nb_suntag,
-                                                              fluo_one_suntag,
-                                                              translation_rate,
-                                                              binding_rate,
-                                                              footprint,
-                                                              retention_time,
-                                                              suntag_pos,
-                                                              noise,
-                                                              noise_std,
-                                                              step,
-                                                              length)
+        x_global, y_global, y_start_prot, _, _, _ = generate_one_track(prot_length,
+                                                                       suntag_length,
+                                                                       nb_suntag,
+                                                                       fluo_one_suntag,
+                                                                       translation_rate,
+                                                                       binding_rate,
+                                                                       footprint,
+                                                                       retention_time,
+                                                                       suntag_pos,
+                                                                       noise,
+                                                                       noise_std,
+                                                                       step,
+                                                                       length)
 
         frame = pd.DataFrame({"FRAME": x_global,
-                            "MEAN_INTENSITY_CH1": y_global,
-                            "TRACK_ID": i,
-                            "RETENTION_TIME": retention_time,
-                            "N_RIBOSOME": y_start_prot
-                                  })
+                              "MEAN_INTENSITY_CH1": y_global,
+                              "TRACK_ID": i,
+                              "RETENTION_TIME": retention_time,
+                              "N_RIBOSOME": y_start_prot
+                              })
         datas = frame if first_time else pd.concat([datas, frame], ignore_index=True)
         first_time = False
-        
+
     return datas

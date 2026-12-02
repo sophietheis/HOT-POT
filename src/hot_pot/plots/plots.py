@@ -1,7 +1,5 @@
 import numpy as np
 
-import matplotlib.pyplot as plt
-
 import plotly.graph_objs as go
 from plotly.subplots import make_subplots
 
@@ -112,7 +110,7 @@ def fig_analyse_track(x, y,
                             col=1)
         figure.update_yaxes(title_text='Delta', row=3, col=1)
 
-        fig_update_background(figure, n_rows=3, ncols=1 )
+        fig_update_background(figure, n_rows=3, ncols=1)
 
     return figure
 
@@ -164,7 +162,6 @@ def fig_contribution(tau, term1, term2, term3, term4, term5, figure=None):
 
     figure.update_xaxes(matches='x2', row=1)
     figure.update_xaxes(matches='x2', row=2)
-    
 
     figure.update_xaxes(title_text='Tau (sec)', row=1, col=1)
     figure.update_yaxes(title_text='G(tau)', row=1, col=1)
@@ -172,22 +169,23 @@ def fig_contribution(tau, term1, term2, term3, term4, term5, figure=None):
     figure.update_xaxes(title_text='Tau (sec)', row=2, col=1)
     figure.update_yaxes(title_text='G(tau)(%)', row=2, col=1)
 
-    figure = fig_update_background(figure, n_rows=2, ncols=1 )
+    figure = fig_update_background(figure, n_rows=2, ncols=1)
 
     figure.update_layout(legend_title_text='G(T) subterm')
 
     return figure
 
+
 def fig_equation(M, N, k, c, tau, figure=None):
-    colors = ["#31e2ec", "#a56712", "#769e71", "#d801b9", 
+    colors = ["#31e2ec", "#a56712", "#769e71", "#d801b9",
               "#e3369d", "#0e4c0d", "#57b87b", "#4292d0",
-              "#ff8633", "#fb9fca", "#fdbf6f", "#e31a1c", 
-                "#b2df8a", "#33a02c",]
-    
+              "#ff8633", "#fb9fca", "#fdbf6f", "#e31a1c",
+              "#b2df8a", "#33a02c",]
+
     if figure is None:
         figure = make_subplots(rows=1,
-                                cols=3,
-                                subplot_titles=(
+                               cols=3,
+                               subplot_titles=(
                                     'Epitope function profile',
                                     'Exact function profile',
                                     'Post stemloop function profile',
@@ -197,34 +195,22 @@ def fig_equation(M, N, k, c, tau, figure=None):
     nb_curves = 10
     cpt = 0
     for i in range(1, int(tau), int(tau/nb_curves)):
-        if i!=1:
-            i=i-1
-        i=int(i)
+        if i != 1:
+            i = i-1
+        i = int(i)
         y_fit = function_epitope(x_auto[::i], k, c, N)
-
-        figure.add_trace(go.Scatter(x=x_auto[::i],
-                                     y=y_fit,
-                                     mode='lines',
-                                     line_color=colors[cpt],
-                                     name=i,
-                                     legendgroup=i,
-                                     showlegend=True),
-                        row=1, col=1)
-        
-        y_fit = function_exact(x_auto[::i], k, c, N, M).astype(float)
 
         figure.add_trace(go.Scatter(x=x_auto[::i],
                                     y=y_fit,
                                     mode='lines',
                                     line_color=colors[cpt],
-                                    name=i, 
+                                    name=i,
                                     legendgroup=i,
-                                    showlegend=False),
-                         row=1, col=2)
+                                    showlegend=True),
+                         row=1, col=1)
 
+        y_fit = function_exact(x_auto[::i], k, c, N, M).astype(float)
 
-
-        y_fit = function_approx(x_auto[::i],N/k, c)
         figure.add_trace(go.Scatter(x=x_auto[::i],
                                     y=y_fit,
                                     mode='lines',
@@ -232,8 +218,18 @@ def fig_equation(M, N, k, c, tau, figure=None):
                                     name=i,
                                     legendgroup=i,
                                     showlegend=False),
-                        row=1, col=3)
-        cpt+=1
+                         row=1, col=2)
+
+        y_fit = function_approx(x_auto[::i], N/k, c)
+        figure.add_trace(go.Scatter(x=x_auto[::i],
+                                    y=y_fit,
+                                    mode='lines',
+                                    line_color=colors[cpt],
+                                    name=i,
+                                    legendgroup=i,
+                                    showlegend=False),
+                         row=1, col=3)
+        cpt += 1
 
     figure.update_xaxes(matches='x2', col=1)
     figure.update_xaxes(matches='x2', col=2)
@@ -244,7 +240,7 @@ def fig_equation(M, N, k, c, tau, figure=None):
 
 
 def fig_generate_track(x_profile, y_profile, x_track, y_track,
-                       y_number, figure=None):
+                       y_number, x_ori, y_ori, n_ori, figure=None):
     if figure is None:
         figure = make_subplots(rows=3,
                                cols=1,
@@ -255,37 +251,56 @@ def fig_generate_track(x_profile, y_profile, x_track, y_track,
     # Plot one protein profile
     figure.add_trace(go.Scatter(x=x_profile, y=y_profile,
                                 mode='lines',
-                                name='Profile one prot'),
+                                name='Profile one prot',
+                                line_color="#000000"),
                      row=1,
                      col=1)
     figure.update_xaxes(title_text='Time (sec)', row=1, col=1)
     figure.update_yaxes(title_text='Fluorescence', row=1, col=1)
 
     # Plot one track
-    figure.add_trace(go.Scatter(x=x_track, y=y_track,
+    figure.add_trace(go.Scatter(x=x_ori, y=y_ori,
                                 mode='lines',
-                                name='Profile track'),
+                                name='Original - Profile track',
+                                line_color="#A5A5A5"),
                      row=2,
                      col=1)
+    figure.add_trace(go.Scatter(x=x_track, y=y_track,
+                                mode='lines',
+                                name='Profile track',
+                                line_color="#1ADB81"),
+                     row=2,
+                     col=1)
+
     figure.update_xaxes(title_text='Time (sec)', row=2, col=1)
     figure.update_yaxes(title_text='Fluorescence', row=2, col=1)
 
     # Plot number of translation
+    figure.add_trace(go.Scatter(x=x_ori, y=n_ori,
+                                mode='lines',
+                                name='Original - Number of protein being '
+                                'translated',
+                                line_color="#A5A5A5"),
+                     row=3,
+                     col=1)
     figure.add_trace(go.Scatter(x=x_track, y=y_number,
                                 mode='lines',
                                 name='Number of protein being '
-                                     'translated'),
+                                     'translated',
+                                line_color="#1ADB81"),
                      row=3,
                      col=1)
+
     figure.update_xaxes(title_text='Time (sec)', row=3, col=1)
     figure.update_yaxes(title_text='Number of translation', row=3,
                         col=1)
     figure.update_xaxes(matches='x2', row=2)
     figure.update_xaxes(matches='x2', row=3)
     figure.update_xaxes(matches=None, row=1)
-    
+
     figure = fig_update_background(figure, 3)
     return figure
+
 
 def plot_ribosome(df_single_prot, df_polysome, result, figure=None):
     """
@@ -310,23 +325,22 @@ def plot_ribosome(df_single_prot, df_polysome, result, figure=None):
     # mean_intensity_single, df_polysome = calculate_ribosome_density(
     #     df_single_prot, df_polysome, "intensity", "intensity", prot_size, suntag_size)
 
-    
     if figure is None:
-        figure =  make_subplots(rows=1,
-                                cols=2,
-                                # shared_xaxes=True,
-                                # shared_yaxes=True,
-                                subplot_titles=(
+        figure = make_subplots(rows=1,
+                               cols=2,
+                               # shared_xaxes=True,
+                               # shared_yaxes=True,
+                               subplot_titles=(
                                     'Fluorescent distribution',
                                     'Ribosome density per polysome',)
-                                )
+                               )
 
     figure.add_trace(go.Histogram(x=df_single_prot, nbinsx=50, name='Single protein'),
                      row=1, col=1, )
-    
+
     figure.add_trace(go.Histogram(x=df_polysome, nbinsx=50, name='Polysome'),
                      row=1, col=1, )
-    
+
     figure.update_xaxes(title_text='Fluorescence intensity', row=1, col=1)
     figure.update_yaxes(title_text='Count', row=1, col=1)
 
@@ -341,7 +355,8 @@ def plot_ribosome(df_single_prot, df_polysome, result, figure=None):
 
     return figure
 
-def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
+
+def plot_ribosome_density(prot_size, suntag_size, rib_density, fig=None):
     """
     Plot the ribosome density based on the single protein and polysome fluorescence data.
 
@@ -353,7 +368,6 @@ def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
         Length of the tag in amino acids.
     rib_density : float
         The calculated ribosome density.
-    
 
     Returns
     -------
@@ -364,10 +378,9 @@ def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
     if fig is None:
         fig = go.Figure()
 
-    total = prot_size + suntag_size  
+    total = prot_size + suntag_size
     rib_number = int(rib_density * total)  # Calculate the number of ribosomes based on density and total length
-    step = total / rib_number 
-
+    step = total / rib_number
 
     # --- Rectangles ---
     fig.add_shape(
@@ -380,9 +393,9 @@ def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
     )
 
     fig.add_annotation(x=0,    y=1, text="epitope", showarrow=False,
-                    xanchor="left", font=dict(size=12))
+                       xanchor="left", font=dict(size=12))
     fig.add_annotation(x=suntag_size, y=1, text="prot",   showarrow=False,
-                    xanchor="left", font=dict(size=12))
+                       xanchor="left", font=dict(size=12))
 
     # --- Circles (evenly spaced) ---
 
@@ -405,13 +418,13 @@ def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
         hoverinfo="skip"
     ))
     fig.add_annotation(x=0, y=3.8, text="ribosome", showarrow=False,
-                    xanchor="left", font=dict(size=12))
+                       xanchor="left", font=dict(size=12))
 
     # --- Footprint bracket ---
     tilt = 5
     fig.add_trace(go.Scatter(
         x=[tilt * step / 2, tilt * step / 2,
-        (tilt + 2) * step / 2, (tilt + 2) * step / 2],
+           (tilt + 2) * step / 2, (tilt + 2) * step / 2],
         y=[3.7, 4.1, 4.1, 3.7],
         mode="lines",
         line=dict(color="black", width=2),
@@ -419,7 +432,7 @@ def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
         hoverinfo="skip"
     ))
     fig.add_annotation(x=tilt * step / 2, y=4.2, text="footprint", showarrow=False,
-                    xanchor="left", font=dict(size=12))
+                       xanchor="left", font=dict(size=12))
 
     # --- Layout ---
     fig.update_layout(
@@ -433,4 +446,3 @@ def plot_ribosome_density(prot_size, suntag_size, rib_density,fig=None):
     )
 
     return fig
-
