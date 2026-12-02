@@ -93,7 +93,7 @@
 
   "tab_acquisition": {
     "intro": "In this tab, you will estimate the optimal microscopy acquisition settings for a live-cell tag imaging experiment before data collection. ",
-    "intro1":"It is recommended that track length is at least 3 times the time to translate one (tag+Protein).",
+    "intro1":"It is recommended that track length is at least longer than the time to translate one (tag+Protein).",
     "intro2":"The recommended frame rate should be lower that 1/3 of the time to translate the tag",
     "math": "The calculation is based on this equation : $$\\Delta t = \\frac{1}{2k}$$ where $$k$$ is the elongation rate."
   },

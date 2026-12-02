@@ -249,20 +249,20 @@ def fig_generate_track(x_profile, y_profile, x_track, y_track,
                                    'One track fluo profile',
                                    'Number of translation'))
     # Plot one protein profile
-    figure.add_trace(go.Scatter(x=x_profile, y=y_profile,
-                                mode='lines',
-                                name='Profile one prot',
-                                line_color="#000000"),
+    figure.add_trace(go.Scattergl(x=x_profile, y=y_profile,
+                                  mode='lines',
+                                  name='Profile one prot',
+                                  line_color="#000000"),
                      row=1,
                      col=1)
     figure.update_xaxes(title_text='Time (sec)', row=1, col=1)
     figure.update_yaxes(title_text='Fluorescence', row=1, col=1)
 
     # Plot one track
-    figure.add_trace(go.Scatter(x=x_ori, y=y_ori,
-                                mode='lines',
-                                name='Original - Profile track',
-                                line_color="#A5A5A5"),
+    figure.add_trace(go.Scattergl(x=x_ori, y=y_ori,
+                                  mode='lines',
+                                  name='Original - Profile track',
+                                  line_color="#A5A5A5"),
                      row=2,
                      col=1)
     figure.add_trace(go.Scatter(x=x_track, y=y_track,
@@ -276,18 +276,18 @@ def fig_generate_track(x_profile, y_profile, x_track, y_track,
     figure.update_yaxes(title_text='Fluorescence', row=2, col=1)
 
     # Plot number of translation
-    figure.add_trace(go.Scatter(x=x_ori, y=n_ori,
-                                mode='lines',
-                                name='Original - Number of protein being '
-                                'translated',
-                                line_color="#A5A5A5"),
+    figure.add_trace(go.Scattergl(x=x_ori, y=n_ori,
+                                  mode='lines',
+                                  name='Original - Number of protein being '
+                                  'translated',
+                                  line_color="#A5A5A5"),
                      row=3,
                      col=1)
-    figure.add_trace(go.Scatter(x=x_track, y=y_number,
-                                mode='lines',
-                                name='Number of protein being '
-                                     'translated',
-                                line_color="#1ADB81"),
+    figure.add_trace(go.Scattergl(x=x_track, y=y_number,
+                                  mode='lines',
+                                  name='Number of protein being '
+                                  'translated',
+                                  line_color="#1ADB81"),
                      row=3,
                      col=1)
 
