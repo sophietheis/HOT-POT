@@ -70,17 +70,17 @@ def combine_tracks_df(df, n_tracks, n_size):
     :return:
     :rtype:
     """
-    new_df = pd.DataFrame(columns=["TRACK_ID", "MEAN_INTENSITY_CH1","FRAME",
+    new_df = pd.DataFrame(columns=["TRACK_ID", "MEAN_INTENSITY_CH1", "FRAME",
                                    "ORIGINAL_IDs"])
 
     id_tracks = np.unique(df["TRACK_ID"])
     list_combinations = reservoir_sampling(n_size, len(id_tracks), n_tracks)
 
-    a=0
+    a = 0
     for lc in list_combinations:
         intensities = []
         real_id_tracks = []
-        for l in lc :
+        for l in lc:
             intensities.append(df[df["TRACK_ID"] == id_tracks[l]][
                 "MEAN_INTENSITY_CH1"].to_numpy())
             real_id_tracks.append(id_tracks[l])
@@ -97,7 +97,7 @@ def combine_tracks_df(df, n_tracks, n_size):
                                                            axis=0)},
                             )
                             ], ignore_index=True)
-        a+=1
+        a += 1
     return new_df
 
 
@@ -117,7 +117,7 @@ def ensemble_autocorrelation(list_y, delta_t=0.5, normalize=True, mm=None):
     normalize : bool, optional
         Whether to normalize the autocorrelation, by default True.
     mm : float, optional
-        Mean intensity to use for normalization, by default None.   
+        Mean intensity to use for normalization, by default None.
 
     Outputs
     -------
@@ -125,7 +125,6 @@ def ensemble_autocorrelation(list_y, delta_t=0.5, normalize=True, mm=None):
         Array of time lags (tau) for the autocorrelation.
     g : np.ndarray
         Ensemble-averaged autocorrelation values corresponding to all_tau.
-    
     """
     all_tau, num, denom = None, None, None
     for y in list_y:

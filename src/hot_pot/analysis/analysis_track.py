@@ -435,14 +435,13 @@ def check_track_validity(df,
                          nb_missing_point=5):
     # Extract time point and multiply by delta_t to get the real time of
     # each frame
-    x = (df[df["TRACK_ID"] == id_track].sort_values('FRAME')[
-             'FRAME'].values -
-         min(df[df["TRACK_ID"] == id_track].sort_values('FRAME')[
-                 'FRAME'].values))
-
+    track = df[df["TRACK_ID"] == id_track].sort_values('FRAME')
+    frames = track["FRAME"].values
+    x = frames - min(frames)
+    
     # Extract intensity value
-    y = (df[df["TRACK_ID"] == id_track].sort_values('FRAME')[
-             'MEAN_INTENSITY_CH1'].values / normalise_intensity)
+    y = track['MEAN_INTENSITY_CH1'].values / normalise_intensity
+    
     x_orig = x
     y_orig = y
 

@@ -235,16 +235,14 @@ def register_callbacks(app):
 
                 # Check solver
                 method = resolve_solver_method(session_id)
-                if params[9] == "Constrained":
-                    c = True
-                else:
-                    c = False
+                # Check constraint 
+                constraint = params[9] == "Constrained"
 
                 ids_track = np.unique(df["TRACK_ID"])
                 first_time = True
 
                 if params[10]:
-                    save_x_auto = [1]
+                    save_x_auto = []
                     df_gtau = pd.DataFrame()
 
                     # Analyse all tracks and save it
@@ -288,7 +286,7 @@ def register_callbacks(app):
                                                                      mm=8,
                                                                      normalise_auto=True,
                                                                      method=method,
-                                                                     constraint=c,
+                                                                     constraint=constraint,
                                                                      simulation=False,
                                                                      )
                             df_gtau = pd.concat([df_gtau, pd.DataFrame(y_auto)], axis=1, ignore_index=True)
@@ -305,7 +303,7 @@ def register_callbacks(app):
                                                           suntag_size=suntag_length,
                                                           repetition_suntag=repetition_suntag,
                                                           method=method,
-                                                          constraint=c,
+                                                          constraint=constraint,
                                                           )
                     results = pd.DataFrame({
                                             "id": "all_tracks",
@@ -363,7 +361,7 @@ def register_callbacks(app):
                                                                      mm=8,
                                                                      normalise_auto=True,
                                                                      method=method,
-                                                                     constraint=c,
+                                                                     constraint=constraint,
                                                                      simulation=False,
                                                                      )
 
