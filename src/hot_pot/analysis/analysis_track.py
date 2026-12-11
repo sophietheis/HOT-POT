@@ -36,7 +36,7 @@ def correct_elongation_rate(k_fit, rho_bar):
     """
     if rho_bar is None or rho_bar >= 1:
         return np.nan
-    return k_fit / (1 - rho_bar)
+    return k_fit * (1 - rho_bar)
 
 
 def correct_initiation_rate(c_fit, rho_bar):
@@ -58,7 +58,7 @@ def correct_initiation_rate(c_fit, rho_bar):
     """
     if rho_bar is None or rho_bar >= 1:
         return np.nan
-    return c_fit / (1 - rho_bar)
+    return c_fit * (1 - rho_bar)
 
 
 def autocorrelation(y, delta_t=0.5, normalize=True, mm=None):
